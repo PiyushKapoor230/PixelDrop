@@ -702,8 +702,8 @@
       <div class="hero-title">Launch Your Game Assets Like a <span class="accent">Pro.</span></div>
       <div class="hero-sub">We help asset creators get more visibility, more clicks, and more sales on Unity, Unreal, itch.io and more.</div>
       <div class="hero-ctas">
-        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Book a Launch</button>
-        <button class="btn secondary" onclick="document.getElementById('packages').scrollIntoView({behavior:'smooth'})">View Packages</button>
+        <button class="btn" id="ctaContact">Book a Launch</button>
+        <button class="btn secondary" id="ctaPackages">View Packages</button>
       </div>
     </div>
     <div class="hero-mockup">
@@ -769,37 +769,39 @@
   <!-- Packages -->
   <section id="packages">
     <div class="section-title">Launch Packages</div>
-    <div class="section-sub">Simple, one-time fees. No subscriptions.</div>
+    <div class="section-sub">One-time launch support tailored to your asset.</div>
     <div class="packages">
       <div class="package-card">
         <div class="package-title">Starter Launch</div>
-        <div class="package-price">$29</div>
+        <div class="package-price">Custom Quote</div>
         <ul class="package-features">
           <li>Optimized store listing (title, description, tags)</li>
           <li>3 promo images/banners</li>
           <li>2 social post drafts (Twitter/Reddit)</li>
         </ul>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
       </div>
-      <div class="package-card" style="box-shadow:0 0 32px 8px #7f5af0, var(--shadow);">
-        <div class="package-badge">Most Popular</div>
+      <div class="package-card">
         <div class="package-title">Standard Launch</div>
-        <div class="package-price">$59</div>
+        <div class="package-price">Custom Quote</div>
         <ul class="package-features">
           <li>Everything in Starter</li>
           <li>Simple launch page (Notion/Carrd style mockup)</li>
           <li>15–30s teaser video idea/structure</li>
           <li>Posting plan (where & when to post)</li>
         </ul>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
       </div>
       <div class="package-card">
         <div class="package-title">Premium Launch</div>
-        <div class="package-price">$99</div>
+        <div class="package-price">Custom Quote</div>
         <ul class="package-features">
           <li>Everything in Standard</li>
           <li>Extra A/B-tested title and thumbnail suggestions</li>
           <li>5 extra social post variations</li>
           <li>Launch checklist for future releases</li>
         </ul>
+        <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Quote</button>
       </div>
     </div>
   </section>
@@ -820,6 +822,8 @@
       <div class="benefit-card">
         <div class="benefit-title">Built for solo creators and small teams.</div>
       </div>
+    </div>
+    <div class="trust-line" style="text-align:center;margin-top:18px;font-size:0.98rem;color:#b0b8c1;opacity:0.85;">Pixel Drop is run by Piyush, helping game asset creators get better launches with clearer positioning and stronger marketing.</div>
     </div>
     <div class="testimonial">
       "My low-poly environment pack barely moved before. After the relaunch, views and saves tripled in a week."
@@ -857,7 +861,8 @@
     <div style="display:flex;justify-content:center;margin-top:24px;">
       <a href="mailto:hello@assetlaunchlab.com" class="btn" style="min-width:180px;">Book a Launch Call</a>
     </div>
-    <form class="contact-form" autocomplete="off">
+    <div class="section-sub" style="margin-bottom:8px;color:#b0b8c1;font-size:1rem;">Send your asset link to get a personalized launch quote.</div>
+    <form class="contact-form" autocomplete="off" method="POST" action="https://formspree.io/f/YOUR_FORMSPREE_ID" id="mainContactForm">
       <div class="form-group">
         <label for="name">Name</label>
         <input type="text" id="name" name="name" required>
@@ -867,8 +872,8 @@
         <input type="email" id="email" name="email" required>
       </div>
       <div class="form-group">
-        <label for="link">Link to your asset or portfolio</label>
-        <input type="url" id="link" name="link">
+        <label for="asset_link">Link to your asset or portfolio</label>
+        <input type="url" id="asset_link" name="asset_link">
       </div>
       <div class="form-group">
         <label>Package Interest</label>
@@ -880,6 +885,7 @@
       </div>
       <button class="btn" type="submit">Send Message</button>
       <div class="contact-reassure">We reply within 24 hours.</div>
+      <div id="contactSuccessMsg" style="display:none;color:#7f5af0;text-align:center;font-size:1rem;margin-top:10px;">Thanks, I'll get back to you within 24 hours.</div>
     </form>
   </section>
 
@@ -887,9 +893,9 @@
     <footer>
     <div>© 2025 Pixel Drop</div>
     <div class="footer-links">
-      <a href="#" target="_blank">Twitter</a>
-      <a href="#" target="_blank">Discord</a>
-      <a href="mailto:hello@assetlaunchlab.com">Email</a>
+      <a href="https://x.com/YOUR_HANDLE" target="_blank">Twitter</a>
+      <a href="https://discord.com/users/YOUR_DISCORD_ID" target="_blank">Discord</a>
+      <a href="mailto:youremail@example.com">Email</a>
     </div>
   </footer>
   <div class="back-to-top" id="backToTop" title="Back to top">↑</div>
@@ -917,6 +923,26 @@
         if (href.startsWith('#')) {
           e.preventDefault();
           document.querySelector(href).scrollIntoView({behavior:'smooth'});
+        }
+      });
+    });
+    // Hero CTA buttons
+    document.getElementById('ctaContact').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    });
+    document.getElementById('ctaPackages').addEventListener('click', function(e) {
+      e.preventDefault();
+      document.getElementById('packages').scrollIntoView({behavior:'smooth'});
+    });
+    // Enable smooth scroll for all anchor links with href="#..."
+    document.querySelectorAll('a[href^="#"]').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) target.scrollIntoView({behavior:'smooth'});
         }
       });
     });
@@ -1013,11 +1039,29 @@
     }
     window.addEventListener('resize', resizeCanvas);
     setupParticles();
-    // Contact form (demo only)
-    document.querySelector('.contact-form').addEventListener('submit', function(e) {
+    // CONTACT FORM SUBMIT
+    document.getElementById('mainContactForm').addEventListener('submit', function(e) {
       e.preventDefault();
-      alert('Thank you! We will reply within 24 hours.');
-      this.reset();
+      var form = this;
+      var data = new FormData(form);
+      fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: {
+          'Accept': 'application/json'
+        }
+      }).then(function(response) {
+        if (response.ok) {
+          form.reset();
+          document.getElementById('contactSuccessMsg').style.display = 'block';
+        } else {
+          response.json().then(function(data) {
+            alert(data.error || 'There was a problem submitting the form.');
+          });
+        }
+      }).catch(function() {
+        alert('There was a problem submitting the form.');
+      });
     });
   </script>
 </body>
